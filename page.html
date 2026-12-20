@@ -86,6 +86,8 @@ body.off #ctl{opacity:.45}
 .vrow button{min-height:42px;border-radius:13px}
 .vrow label{display:flex;align-items:center;gap:10px;padding:0 4px}
 #vnum{min-width:2.5ch;text-align:right;font-size:13px;font-weight:550;color:var(--mut);font-variant-numeric:tabular-nums}
+.ch{grid-auto-flow:row;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.ch span{font-size:11.5px;font-weight:650;letter-spacing:.08em;color:var(--mut);padding:0 12px;user-select:none;-webkit-user-select:none}
 #type{animation:in .22s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .keys{display:none;margin:2px 0 0;font-size:11.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
@@ -224,8 +226,13 @@ header{order:0}#now{order:1}#ctl{order:2}
 <label><input id="vol" type="range" min="0" max="100" value="0" aria-label="Volume"><span id="vnum">–</span></label>
 <button data-i="volup" data-k="vol+" aria-label="Volume up"></button>
 </div>
+<div class="group ch">
+<button data-i="down" data-k="ch-" aria-label="Channel down"></button>
+<span aria-hidden="true">CH</span>
+<button data-i="up" data-k="ch+" aria-label="Channel up"></button>
+</div>
 <p class="keys"><span><kbd>←↑↓→</kbd> navigate</span><span><kbd>Enter</kbd> OK</span><span><kbd>Esc</kbd> back</span><span><kbd>H</kbd> home</span>
-<span><kbd>Space</kbd> play/pause</span><span><kbd>J</kbd> <kbd>L</kbd> −/+30s (<kbd>Shift</kbd> 5s)</span><span><kbd>+</kbd> <kbd>−</kbd> volume</span><span><kbd>M</kbd> mute</span>
+<span><kbd>Space</kbd> play/pause</span><span><kbd>J</kbd> <kbd>L</kbd> −/+30s (<kbd>Shift</kbd> 5s)</span><span><kbd>+</kbd> <kbd>−</kbd> volume</span><span><kbd>M</kbd> mute</span><span><kbd>[</kbd> <kbd>]</kbd> channel</span>
 <span><kbd>O</kbd> options</span><span><kbd>I</kbd> info</span><span><kbd>S</kbd> source</span><span><kbd>T</kbd> type</span></p>
 </section>
 
@@ -419,7 +426,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wide.matc
 // PC keyboard: drives the remote unless you're typing in a field. The matching button flashes,
 // and holding an arrow repeats at a pace the TV keeps up with.
 const KB={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',Escape:'back',Backspace:'back',
- h:'home',o:'tools',i:'info',s:'source','+':'vol+','=':'vol+','-':'vol-',m:'mute'};
+ h:'home',o:'tools',i:'info',s:'source','+':'vol+','=':'vol+','-':'vol-',m:'mute',PageUp:'ch+',PageDown:'ch-','[':'ch-',']':'ch+'};
 const REPEAT_MS=150;let lastKey=0;
 const hit=b=>{if(!b)return;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140)};
 const flash=sel=>hit(document.querySelector('#ctl '+sel));
