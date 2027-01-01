@@ -914,11 +914,11 @@ def main(args):
         return print(__doc__ + "\nkeys: " + " ".join(KEYS))
     if args[0] == "on":
         return print("TV is on") if wake() else sys.exit("the TV didn't turn on — is 'Power On with Mobile' enabled on it?")
+    if args[0] == "serve":
+        return serve()  # before ensure_tv: the page must load with the TV off, to turn it on
     ensure_tv()
     if args[0] == "yt":
         return youtube(args[1])
-    if args[0] == "serve":
-        return serve()
     if args[0] == "netflix":
         return dial("Netflix")
     if args[0] == "play":
