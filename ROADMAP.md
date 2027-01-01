@@ -30,6 +30,7 @@
 
 ## Done (recent)
 <!-- Last ~10 items, newest first, each with its PR/commit. Older ones: delete; git has them. -->
+- 2027-01-01 — `tv serve` starts with the TV off or not found (`tv` `main()`): it used to exit before opening the page, so the service restarted in a loop. Checked on macOS under launchd with no TV on the network: page and `/status` answer 200; not yet tried on the real TV
 - 2026-12-20 — Add channel down/up (`ch-`/`ch+`) rocker pill below the volume row and keyboard shortcuts (`[`/`]`, `PageDown`/`PageUp`) in `page.html` (reusing existing `KEY_CHDOWN`/`KEY_CHUP` mappings in `tv`); verified in headless Chromium at 1280 px, 390 px, and 320 px (0 console errors) and via `tv` `WebHandler.action` check; not yet tried on the real TV
 - 2026-12-12 — Fix live Now Playing play/pause button overlap and media list horizontal overflow (`page.html`): resized `#npp` from 52 px to 44 px, placed `.times` and `.ctrls` in the same CSS Grid row (`grid-row: 2; grid-column: 1`) instead of `margin-top: -44px`, and constrained `.list`/`#files` to `minmax(0,1fr)` with `overflow-x: hidden` on desktop; verified in Playwright at 1280 px, 390 px, and 320 px (live & VOD, 0 console errors)
 - 2026-11-23 — Magnet links play on the TV through Stremio's streaming server (`tv` `magnet_url()`), started headless from the Flatpak or `/opt/stremio` when the app is closed; biggest video in the torrent wins. Checked with the Sintel torrent: cold start 1.6 s, stream answers on the LAN IP, `/tracks` probes it; not yet cast to the real TV
